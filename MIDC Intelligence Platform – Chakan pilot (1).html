@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIDC Intelligence Platform – Chakan pilot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f1;--surf:#fff;--ink:#14262b;--mut:#566669;--line:#d8dfda;--brand:#0f4c5c;--acc:#c9741c;--s0:#0f4c5c;--s1:#c9741c;--s2:#2f8f5b;--s3:#9aa5a8;--hl:#e7f0ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a1d;--surf:#152428;--ink:#e6eeed;--mut:#9db0b3;--line:#2a3e43;--brand:#6cc0d1;--acc:#e8a05a;--s0:#3f9db0;--s1:#e8a05a;--s2:#55b883;--s3:#6b7b7e;--hl:#1d3338;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a1d;--surf:#152428;--ink:#e6eeed;--mut:#9db0b3;--line:#2a3e43;--brand:#6cc0d1;--acc:#e8a05a;--s0:#3f9db0;--s1:#e8a05a;--s2:#55b883;--s3:#6b7b7e;--hl:#1d3338;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--brand);color:#fff;padding:14px 20px 0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:#0b2a33}}
+.top{max-width:1100px;margin:auto}
+h1{font-size:19px;font-weight:600;margin:0}
+.sub{font-size:13px;opacity:.85;margin:2px 0 8px}
+#who{font-size:13px;margin:0 0 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#who:empty{display:none}
+#who button{background:transparent;color:#fff;border-color:#fff;padding:2px 10px;font-size:12.5px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;font-size:14px;white-space:nowrap;border-radius:6px 6px 0 0;opacity:.8}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1;font-weight:500}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.plot:focus-visible,tr[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.note{background:var(--hl);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mut);padding:7px 20px}
+.note div{max-width:1100px;margin:auto}
+main{max-width:1100px;margin:auto;padding:20px}
+h2{font-size:20px;margin:0 0 4px}
+p.lead{color:var(--mut);margin:0 0 16px;max-width:70ch}
+.grid{display:grid;gap:14px}
+.k4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h3{font-size:14px;margin:0 0 10px;font-weight:600}
+.kpi b{display:block;font-size:26px;font-weight:600;color:var(--brand)}
+.kpi span{font-size:13px;color:var(--mut)}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.bar i{display:block;height:10px;border-radius:2px;background:var(--brand)}
+.bar em{font-style:normal;width:110px;flex:none}
+.stack{display:flex;height:16px;border-radius:3px;overflow:hidden;margin-bottom:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut)}
+.s0{background:var(--s0)}.s1{background:var(--s1)}.s2{background:var(--s2)}.s3{background:var(--s3)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:end}
+label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+input,select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surf);color:var(--ink)}
+button{cursor:pointer;background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button{color:#0b1a1d}}
+svg.map{width:100%;height:auto;background:var(--surf);border:1px solid var(--line);border-radius:8px;display:block}
+.plot{cursor:pointer;stroke:var(--surf);stroke-width:2}
+.plot.sel{stroke:var(--acc);stroke-width:4}
+.plot.off{opacity:.15}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+#app .tabs button{background:var(--surf);color:var(--ink);border:1px solid var(--line)}
+#app .tabs button.on{background:var(--brand);color:var(--bg);border-color:var(--brand)}
+.zone{fill:var(--hl);stroke:var(--line);stroke-width:1.5;cursor:pointer}.zone:hover,.zone:focus-visible{stroke:var(--acc)}
+svg text{font:11px "IBM Plex Sans",sans-serif;fill:#fff;pointer-events:none}
+svg text.rd{fill:var(--mut);font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(250px,1fr);gap:14px}
+.layout.l2{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+h4{font-size:13.5px;margin:16px 0 2px;padding-top:12px;border-top:2px solid var(--line)}
+.item{border-top:1px solid var(--line);padding:8px 0;font-size:13.5px}
+.item b{font-weight:600}
+button.sm{padding:3px 10px;font-size:12.5px;margin-top:4px}
+a{color:var(--brand)}
+a.ab{display:inline-block;margin-top:4px;padding:3px 10px;font-size:12.5px;border:1px solid var(--brand);border-radius:6px;text-decoration:none}
+@media (max-width:760px){.layout,.layout.l2{grid-template-columns:1fr}main{padding:14px}}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px}
+dt{color:var(--mut)}dd{margin:0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);margin:2px 4px 2px 0;color:var(--mut)}
+.tag.ok{border-color:var(--s2);color:var(--s2)}.tag.wn{border-color:var(--acc);color:var(--acc)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+tr[tabindex]{cursor:pointer}tr.sel td,tr[tabindex]:hover td{background:var(--hl)}
+ul.l{margin:0;padding-left:18px}ul.l li{margin:4px 0;font-size:14px}
+.empty{color:var(--mut);font-size:14px;padding:10px 0}
+</style>
+</head>
+<body>
+<header><div class="top">
+<h1>MIDC Intelligence Platform</h1>
+<div class="sub">Chakan MIDC (Phases I to V), Pune · Pilot prototype · COEP Technological University</div>
+<div id="who"></div>
+<nav id="nav" aria-label="Sections"></nav>
+</div></header>
+<div class="note"><div>Prototype with illustrative sample data, not official MIDC records. This tool is for information and facilitation only and does not confer allotment, title or legal clearance.</div></div>
+<main id="app"></main>
+<script>
+(function(){
+var seed=function(n){var x=Math.sin(n*97.13)*10000;return x-Math.floor(x)};
+var ST=['Occupied','Allotted','Available','No verified record'];
+var RM=['','I','II','III','IV','V'];
+var PH=[null,
+{n:1,rows:4,cols:6,x:300,y:250,w:190,h:150,v:'to be confirmed with MIDC',q:'Chakan MIDC Phase 1, Pune'},
+{n:2,rows:5,cols:8,x:480,y:40,w:300,h:200,v:'Khalumbre, Vasuli, Bhamboli, Varale',q:'Chakan MIDC Phase 2, Pune'},
+{n:3,rows:4,cols:7,x:40,y:250,w:240,h:170,v:'Nighoje, Kuruli, Mahalunge',q:'Chakan MIDC Phase 3, Pune'},
+{n:4,rows:3,cols:8,x:40,y:50,w:240,h:150,v:'Nighoje',q:'Chakan MIDC Phase 4, Pune'},
+{n:5,rows:6,cols:6,x:510,y:270,w:270,h:170,v:'to be confirmed with MIDC',q:'Chakan MIDC Phase 5, Pune'}];
+var P=[],n=0;
+PH.forEach(function(h){if(!h)return;for(var r=0;r<h.rows;r++)for(var c=0;c<h.cols;c++){n++;var s=seed(n+50),id='ABCDEF'[r]+'-'+(c+1);
+P.push({id:id,ph:h.n,key:RM[h.n]+'/'+id,r:r,c:c,area:Math.round((2000+seed(n)*7000)/100)*100,st:s<.4?0:s<.6?1:s<.85?2:3,co:null})}});
+var C=[
+['Sahyadri Auto Components','Automotive','B-3',['Forged shafts','Machined housings'],['Steel bar','Cutting oil','Packaging'],{'Machinists':42,'Quality inspectors':8,'Maintenance technicians':6},800,40,1],
+['Bhima Steel Services','Metals','A-2',['Steel bar','Steel sheet'],['Scrap steel','Industrial gases'],{'Furnace operators':30,'Maintenance technicians':8},2500,90,1],
+['Indrayani Polymers','Plastics','C-5',['Plastic moulded parts','Packaging'],['Polymer granules','Colour masterbatch'],{'Machine operators':26,'Quality inspectors':5},600,25,0],
+['Pavana Packaging','Packaging','D-2',['Corrugated boxes','Packaging'],['Kraft paper'],{'Machine operators':18,'Logistics staff':7},350,15,0],
+['Torque Drives India','Machinery','C-2',['Gearboxes','Machined housings'],['Steel bar','Castings','Cutting oil'],{'Machinists':35,'Assemblers':20,'Quality inspectors':6},700,30,1],
+['Mulshi Castings','Metals','A-6',['Castings'],['Scrap steel','Industrial gases','Foundry sand'],{'Furnace operators':24,'Fettlers':16},1800,70,0],
+['Nexgen Wire Harness','Electrical','E-3',['Wire harness'],['Copper wire','PVC compound','Plastic moulded parts'],{'Assemblers':60,'Test technicians':9},300,12,1],
+['Aarav Lubricants','Chemicals','F-2',['Cutting oil','Coolant'],['Base oil','Additives'],{'Process operators':14,'Lab technicians':4},400,35,0],
+['Deccan Sheet Metal','Fabrication','D-6',['Sheet metal parts'],['Steel sheet','Packaging','Industrial gases'],{'Welders':28,'Machine operators':15},550,45,1],
+['Kalpataru Electronics','Electronics','E-6',['Control panels'],['Sheet metal parts','Copper wire','Semiconductors'],{'Assemblers':32,'Test technicians':10,'Embedded engineers':6},250,10,0],
+['Vita Rubber Products','Rubber','C-7',['Rubber seals'],['Synthetic rubber','Carbon black'],{'Machine operators':22,'Quality inspectors':4},450,28,0],
+['Shakti Gases','Chemicals','F-5',['Industrial gases'],['Liquid nitrogen feedstock'],{'Process operators':10,'Maintenance technicians':5},1500,20,1]
+].map(function(a,k){return{n:a[0],sec:a[1],plot:a[2],prod:a[3],mat:a[4],wf:a[5],kva:a[6],kld:a[7],fv:a[8],k:k}});
+var CPH=[2,1,2,1,3,1,2,5,2,2,4,5];
+C.forEach(function(o,k){var ph=CPH[k],p=P.filter(function(x){return x.ph===ph&&x.id===o.plot})[0];p.st=0;p.co=o;o.ph=ph;o.plot='Phase '+RM[ph]+', Plot '+o.plot});
+var F=[['Manufacturing Processes Lab',['Machining','Quality','Forging'],'Mechanical Engg.',['CNC turning centre','CMM','Surface roughness tester'],['Process optimisation','Inspection and calibration']],
+['Metallurgy and Foundry Group',['Metallurgy','Energy'],'Metallurgy',['Optical microscope','Spectrometer','Heat-treatment furnace'],['Failure analysis','Material testing']],
+['Polymer Engineering Lab',['Plastics','Waste'],'Mechanical Engg.',['Injection moulding machine','Melt flow tester','UTM'],['Material testing','Scrap recycling trials']],
+['Industrial Automation Lab',['Automation','Quality'],'Instrumentation',['PLC trainers','Machine-vision kit','Test-rig fabrication'],['Test automation','Control panel design review']],
+['Energy Systems Lab',['Energy','Water'],'Mechanical Engg.',['Thermal imager','Power analyser','Flow meters'],['Energy audit','Waste-heat studies']],
+['Environmental Engineering Group',['Water','Waste'],'Civil Engg.',['Water-quality kit','COD analyser'],['Effluent testing','Water-use audit']]];
+var SEC={Automotive:['Machining','Quality'],Metals:['Metallurgy','Energy'],Plastics:['Plastics','Waste'],Packaging:['Waste'],Machinery:['Machining','Quality'],Electrical:['Automation','Quality'],Chemicals:['Water','Waste'],Fabrication:['Water','Machining'],Electronics:['Automation','Quality'],Rubber:['Quality','Waste']};
+var IN=[[0,'Machining process intern',3,2,['Machining','Quality'],'2027-01-12'],[4,'Gearbox assembly and testing intern',2,3,['Machining'],'2027-01-19'],[6,'Test automation intern',2,2,['Automation'],'2027-02-01'],[9,'Embedded firmware intern',2,6,['Automation'],'2027-06-01'],[2,'Scrap reduction project',2,3,['Plastics','Waste'],'2027-01-25'],[8,'Water-use study intern',1,2,['Water','Waste'],'2027-02-08'],[1,'Furnace energy intern',2,3,['Energy','Metallurgy'],'2027-01-18']];
+var PL=[[0,'Graduate Engineer Trainee, Production',6,'₹4.5–6 LPA','B.Tech Mechanical, Production','2027-02-15'],[4,'Design Engineer',3,'₹5–7 LPA','B.Tech Mechanical','2027-02-22'],[6,'Test Engineer',4,'₹4–5.5 LPA','B.Tech Electrical, Instrumentation','2027-03-02'],[9,'Embedded Software Engineer',3,'₹6–8 LPA','B.Tech Electronics, Computer','2027-03-09'],[1,'Metallurgy Trainee',2,'₹4–5 LPA','B.Tech Metallurgy, Mechanical','2027-03-16'],[8,'Process Engineer, Fabrication',3,'₹4–5.5 LPA','B.Tech Mechanical, Civil','2027-03-23']];
+IN.forEach(function(n,i){n[6]='https://example.com/apply/internship-'+(i+1)});
+PL.forEach(function(n,i){n[6]='https://example.com/apply/placement-'+(i+1)});
+function dt(s){return new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+var ENQ={},INT={};
+var PR=[['Reduce rejection in forged shaft machining',0,['Machining','Quality'],'Consultancy'],['Recover waste heat from foundry furnace',5,['Energy','Metallurgy'],'Research'],['Automate wire harness testing',6,['Automation','Quality'],'Consultancy'],['Recycle polymer scrap in-house',2,['Plastics','Waste'],'Research'],['Cut water use in sheet metal washing',8,['Water','Waste'],'Consultancy'],['Gearbox noise reduction study',4,['Machining','Quality'],'Research'],['Energy audit of compressed air system',1,['Energy'],'Consultancy'],['Vision inspection for rubber seals',10,['Automation','Quality'],'Consultancy']];
+function tg(t){return'<span class="tag">'+t+'</span>'}
+function labMatch(t){return F.map(function(f){return{f:f,s:f[1].filter(function(x){return t.indexOf(x)>-1})}}).filter(function(x){return x.s.length}).sort(function(a,b){return b.s.length-a.s.length})}
+function ctags(o){var t=(SEC[o.sec]||[]).slice();PR.forEach(function(p){if(p[1]===o.k)p[2].forEach(function(x){if(t.indexOf(x)<0)t.push(x)})});return t}
+function coBlock(o){var m=labMatch(ctags(o)).slice(0,3),pr=[],it=[];PR.forEach(function(p,i){if(p[1]===o.k)pr.push(i)});IN.forEach(function(n,i){if(n[0]===o.k)it.push(i)});
+return(!can('problems',o)?'':'<h4>Problems for COEP</h4>'+(pr.length?pr.map(function(i){var p=PR[i],top=labMatch(p[2])[0];return'<div class="item"><b>'+p[0]+'</b> <span class="tag wn">'+p[3]+'</span><br>'+(ENQ[i]?'<span class="tag ok">Enquiry sent'+(top?' to '+top.f[0]:'')+'</span>':(can('manage',o)?'<button class="sm" data-enq="'+i+'">Send enquiry to '+(top?top.f[0]:'COEP')+'</button>':''))+'</div>'}).join(''):'<p class="empty">No problem statements yet. Ask this company to add one.</p>'))+
+(!can('openings',o)?'':'<h4>Internships offered</h4>'+(it.length?it.map(function(i){var n=IN[i];return'<div class="item"><b>'+n[1]+'</b>: '+n[2]+' seats, '+n[3]+' months, starts '+dt(n[5])+'<br>'+n[4].map(tg).join('')+'<br><a class="ab" href="'+n[6]+'" target="_blank" rel="noopener">Apply</a> '+(can('manage',o)?'<button class="sm" data-int="'+i+'">'+(INT[i]?'Students notified':'Notify students')+'</button>':(INT[i]?'<span class="tag ok">Students notified</span>':''))+'</div>'}).join(''):'<p class="empty">No internships listed. Invite this company to post some.</p>')+
+'<h4>Placement openings</h4>'+(function(pl){return pl.length?pl.map(function(x){return'<div class="item"><b>'+x[1]+'</b>: '+x[2]+' positions, '+x[3]+'<br>Eligible: '+x[4]+'<br>Campus drive '+dt(x[5])+'<br><a class="ab" href="'+x[6]+'" target="_blank" rel="noopener">Apply</a></div>'}).join(''):'<p class="empty">No placement openings listed yet. Invite this company to a campus drive.</p>'})(PL.filter(function(x){return x[0]===o.k})))+
+(!can('labs',o)?'':'<h4>Suggested COEP labs and expertise</h4>'+(m.length?m.map(function(x){var f=x.f;return'<div class="item"><b>'+f[0]+'</b> ('+f[2]+')<br>Shared topics: '+x.s.join(', ')+'<br>Facilities: '+f[3].join(', ')+'<br>Services: '+f[4].join(', ')+'</div>'}).join(''):'<p class="empty">No lab matches yet.</p>'))}
+function skillRows(){var m={},t={},mx=1;C.forEach(function(o){for(var k in o.wf){(m[k]=m[k]||[]).push(o);t[k]=(t[k]||0)+o.wf[k]}});Object.keys(t).forEach(function(k){if(t[k]>mx)mx=t[k]});
+return Object.keys(t).sort(function(a,b){return t[b]-t[a]}).map(function(k){return'<div class="item"><b>'+k+'</b>: '+t[k]+' needed<i style="display:block;height:6px;border-radius:2px;background:var(--brand);width:'+t[k]/mx*100+'%;margin:4px 0"></i>'+m[k].sort(function(a,b){return b.wf[k]-a.wf[k]}).map(function(o){return'<a href="#companies" data-go="'+o.k+'">'+o.n+'</a> ('+o.wf[k]+')'}).join(', ')+'</div>'}).join('')}
+function probCard(p,i){var m=labMatch(p[2]);return'<div class="card"><h3>'+p[0]+'</h3><p style="margin:0 0 6px;font-size:13px;color:var(--mut)"><span class="tag wn">'+p[3]+'</span> Raised by <a href="#companies" data-go="'+p[1]+'">'+C[p[1]].n+'</a>'+(ENQ[i]?' <span class="tag ok">Enquiry sent</span>':'')+'</p><div>'+p[2].map(tg).join('')+'</div><p style="margin:8px 0 2px;font-size:14px"><b>Suggested labs</b></p><ul class="l">'+(m.length?m.map(function(x){return'<li>'+x.f[0]+' <span class="tag ok">'+x.s.length+' topic match'+(x.s.length>1?'es':'')+'</span><br><span style="font-size:12.5px;color:var(--mut)">Facilities: '+x.f[3].join(', ')+'</span></li>'}).join(''):'<li class="empty">No lab matches yet.</li>')+'</ul></div>'}
+function labsCard(){return'<div class="card"><h3>Laboratory facilities and expertise</h3>'+F.map(function(f){return'<div class="item"><b>'+f[0]+'</b> ('+f[2]+')<br>'+f[1].map(tg).join('')+'<br>Facilities: '+f[3].join(', ')+'<br>Services: '+f[4].join(', ')+'</div>'}).join('')+'</div>'}
+function intCard(){return'<div class="card tw"><h3>Internship openings ('+IN.reduce(function(a,n){return a+n[2]},0)+' seats)</h3><table><thead><tr><th>Company</th><th>Role</th><th>Seats</th><th>Duration</th><th>Start date</th><th>Apply</th></tr></thead><tbody>'+IN.map(function(n){return'<tr><td>'+C[n[0]].n+'</td><td>'+n[1]+'</td><td>'+n[2]+'</td><td>'+n[3]+' months</td><td>'+dt(n[5])+'</td><td><a href="'+n[6]+'" target="_blank" rel="noopener">Apply</a></td></tr>'}).join('')+'</tbody></table><p style="font-size:12.5px;color:var(--mut);margin-bottom:0">Apply links are placeholders until the COEP training and placement portal address is provided.</p></div>'}
+function plcCard(){return'<div class="card tw"><h3>Placement information ('+PL.reduce(function(a,n){return a+n[2]},0)+' positions)</h3><table><thead><tr><th>Company</th><th>Role</th><th>Positions</th><th>Indicative pay</th><th>Eligible branches</th><th>Campus drive</th><th>Apply</th></tr></thead><tbody>'+PL.map(function(n){return'<tr><td>'+C[n[0]].n+'</td><td>'+n[1]+'</td><td>'+n[2]+'</td><td>'+n[3]+'</td><td>'+n[4]+'</td><td>'+dt(n[5])+'</td><td><a href="'+n[6]+'" target="_blank" rel="noopener">Apply</a></td></tr>'}).join('')+'</tbody></table><p style="font-size:12.5px;color:var(--mut);margin-bottom:0">Pay ranges are sample figures. Companies confirm final terms.</p></div>'}
+var sel=null,csel=null,flt={q:'',st:'',min:0,ph:''};
+var ROLES={
+midc:{n:'MIDC authority',d:'Verifies data and manages plots and estate planning. Full access.',v:['overview','map','companies','supply','collab','access'],f:['public','plot','materials','workforce','utilities','problems','openings','labs','manage','verify']},
+gov:{n:'Government',d:'Read-only dashboards, plot status and the company directory.',v:['overview','map','companies','supply'],f:['public','plot']},
+coep:{n:'COEP admin',d:'Manages labs, problem statements, internships and placements.',v:['overview','companies','supply','collab','access'],f:['public','materials','workforce','problems','openings','labs','manage']},
+stu:{n:'COEP student',d:'Finds internships, placements and labs. Sees public company details only.',v:['companies','collab'],f:['public','openings']},
+ind:{n:'Industry',d:'Manages its own profile, problems, internships and placements. Sees other companies publicly.',v:['overview','map','companies','supply','collab'],f:['public']},
+ven:{n:'Vendor or supplier',d:'Finds buyers and unmet raw material demand.',v:['companies','supply'],f:['public','materials']},
+cus:{n:'Customer',d:'Searches companies by product and capability.',v:['companies'],f:['public']}};
+var ctab='internships';
+var VR=[{co:0,grp:'B.Tech Mechanical, final year',n:40,date:'2027-01-20',why:'Forging and machining line walkthrough',st:'Approved',by:'COEP admin'},{co:4,grp:'B.Tech Production, third year',n:35,date:'2027-02-10',why:'Gearbox assembly and testing',st:'Pending',by:'COEP student'},{co:6,grp:'B.Tech Electrical, final year',n:30,date:'2027-02-17',why:'Wire harness testing and quality',st:'Pending',by:'COEP admin'},{co:1,grp:'M.Tech Metallurgy',n:15,date:'2027-01-27',why:'Furnace operation and energy use',st:'Declined',by:'COEP admin'}];
+var TR=[{co:0,topic:'Statistical process control for machining',n:25,mode:'On-site at plant',month:'2027-02',tag:'Quality',st:'Open'},{co:6,topic:'PLC basics for test technicians',n:12,mode:'At COEP',month:'2027-03',tag:'Automation',st:'Open'},{co:1,topic:'Furnace energy efficiency',n:18,mode:'On-site at plant',month:'2027-01',tag:'Energy',st:'Offered by Energy Systems Lab'},{co:8,topic:'Welding quality and inspection',n:20,mode:'On-site at plant',month:'2027-04',tag:'Quality',st:'Open'}];
+function mon(s){return new Date(s+'-01T00:00:00').toLocaleDateString('en-IN',{month:'short',year:'numeric'})}
+function trv(){return TR.map(function(t,i){return{t:t,i:i}}).filter(function(x){return can('problems',C[x.t.co])})}
+function vrv(){return VR.map(function(v,i){return{v:v,i:i}}).filter(function(x){return U.r!=='ind'||x.v.co===U.c})}
+function stTag(x){return'<span class="tag '+(x==='Approved'||/^Offered/.test(x)?'ok':x==='Declined'?'':'wn')+'">'+x+'</span>'}
+function visitsView(){var form=U.r==='coep'||U.r==='stu'?'<div class="card" style="margin-bottom:14px"><h3>Request an industrial visit</h3><div class="tools"><label>Company<select id="vc">'+C.map(function(o){return'<option value="'+o.k+'">'+o.n+'</option>'}).join('')+'</select></label><label>Group<input id="vg" placeholder="e.g. B.Tech Mechanical, final year"></label><label>Students<input id="vn" type="number" min="1" value="30" style="width:90px"></label><label>Preferred date<input id="vd" type="date"></label><label>Purpose<input id="vw" placeholder="What students should see"></label><button id="vs">Send request</button></div><p id="vm" class="empty" style="margin:0"></p></div>':'',
+rows=vrv();return form+'<div class="card tw"><h3>Visit requests ('+rows.length+')</h3><table><thead><tr><th>Company</th><th>Group</th><th>Students</th><th>Date</th><th>Purpose</th><th>Requested by</th><th>Status</th><th></th></tr></thead><tbody>'+(rows.length?rows.map(function(x){var v=x.v,act=v.st==='Pending'&&(U.r==='midc'||(U.r==='ind'&&U.c===v.co));return'<tr><td>'+C[v.co].n+'</td><td>'+v.grp+'</td><td>'+v.n+'</td><td>'+dt(v.date)+'</td><td>'+v.why+'</td><td>'+v.by+'</td><td>'+stTag(v.st)+'</td><td>'+(act?'<button class="sm" data-vs="'+x.i+':Approved">Approve</button> <button class="sm" data-vs="'+x.i+':Declined">Decline</button>':'')+'</td></tr>'}).join(''):'<tr><td colspan="8" class="empty">No visit requests yet.</td></tr>')+'</tbody></table></div>'}
+function trainView(){var form=U.r==='ind'?'<div class="card" style="margin-bottom:14px"><h3>Post a training requirement for '+C[U.c].n+'</h3><div class="tools"><label>Training needed<input id="tt" placeholder="e.g. CNC programming"></label><label>Trainees<input id="tn" type="number" min="1" value="15" style="width:90px"></label><label>Mode<select id="tm"><option>On-site at plant</option><option>At COEP</option><option>Online</option></select></label><label>Preferred month<input id="tp" type="month"></label><label>Topic area<select id="tg">'+['Machining','Quality','Automation','Energy','Plastics','Waste','Water','Metallurgy'].map(function(t){return'<option>'+t+'</option>'}).join('')+'</select></label><button id="ts">Post requirement</button></div><p id="tmsg" class="empty" style="margin:0"></p></div>':'',
+rows=trv();return form+'<div class="card tw"><h3>Training requirements ('+rows.length+')</h3><table><thead><tr><th>Company</th><th>Training needed</th><th>Trainees</th><th>Mode</th><th>Preferred</th><th>Suggested COEP lab</th><th>Status</th><th></th></tr></thead><tbody>'+(rows.length?rows.map(function(x){var t=x.t,l=labMatch([t.tag])[0];return'<tr><td>'+C[t.co].n+'</td><td>'+t.topic+'<br>'+tg(t.tag)+'</td><td>'+t.n+'</td><td>'+t.mode+'</td><td>'+mon(t.month)+'</td><td>'+(l?l.f[0]:'None yet')+'</td><td>'+stTag(t.st)+'</td><td>'+(t.st==='Open'&&(U.r==='coep'||U.r==='midc')?'<button class="sm" data-tr="'+x.i+'">Offer training</button>':'')+'</td></tr>'}).join(''):'<tr><td colspan="8" class="empty">No training requirements yet. Post one using the form above.</td></tr>')+'</tbody></table></div>'}
+var U=null;try{U=JSON.parse(sessionStorage.getItem('midcU')||'null')}catch(e){}
+if(U&&!ROLES[U.r])U=null;
+function can(f,o){if(!U)return false;return ROLES[U.r].f.indexOf(f)>-1||(U.r==='ind'&&!!o&&o.k===U.c&&f!=='verify')}
+var V=[['overview','Overview'],['map','Estate map'],['companies','Companies'],['supply','Supply links'],['collab','Collaboration'],['access','Access control']];
+function $(s){return document.querySelector(s)}
+function fmt(n){return n.toLocaleString('en-IN')}
+function badge(p){return p.st===3?'<span class="tag wn">Data gap: needs MIDC review</span>':'<span class="tag ok">MIDC record (sample)</span>'}
+function cbadge(o){return o.fv?'<span class="tag ok">Field-verified</span>':'<span class="tag">Company-submitted</span>'}
+function bars(map,max){return Object.keys(map).map(function(k){return'<div class="bar"><em>'+k+'</em><i style="width:'+Math.max(4,map[k]/max*100*0.55)+'%"></i><span>'+map[k]+'</span></div>'}).join('')}
+function links(){var L=[],gaps={};C.forEach(function(b){b.mat.forEach(function(m){var s=C.filter(function(a){return a!==b&&a.prod.indexOf(m)>-1});if(s.length)s.forEach(function(a){L.push({from:a,to:b,m:m})});else gaps[m]=(gaps[m]||[]).concat(b.n)})});return{L:L,gaps:gaps}}
+var VW={
+overview:function(){var cnt=[0,0,0,0],sec={},wf={};P.forEach(function(p){cnt[p.st]++});
+C.forEach(function(o){sec[o.sec]=(sec[o.sec]||0)+1;for(var k in o.wf)wf[k]=(wf[k]||0)+o.wf[k]});
+var sk=Object.keys(wf).sort(function(a,b){return wf[b]-wf[a]}).slice(0,6),w2={};sk.forEach(function(k){w2[k]=wf[k]});
+var kva=C.reduce(function(a,o){return a+o.kva},0),kld=C.reduce(function(a,o){return a+o.kld},0),lk=links();
+return'<h2>Estate overview</h2><p class="lead">One view of land, companies, utilities and collaboration for the Chakan pilot area.</p>'+
+'<div class="grid k4"><div class="card kpi"><b>'+P.length+'</b><span>Plots mapped</span></div><div class="card kpi"><b>'+cnt[2]+'</b><span>Plots available</span></div><div class="card kpi"><b>'+C.length+'</b><span>Company profiles (target 25)</span></div><div class="card kpi"><b>'+lk.L.length+'</b><span>Local supply links found</span></div><div class="card kpi"><b>'+IN.reduce(function(a,n){return a+n[2]},0)+'</b><span>Internship seats open</span></div><div class="card kpi"><b>'+PR.length+'</b><span>Problems awaiting COEP</span></div><div class="card kpi"><b>'+PL.reduce(function(a,n){return a+n[2]},0)+'</b><span>Placement positions listed</span></div><div class="card kpi"><b>'+fmt(kva)+' kVA</b><span>Declared power demand</span></div><div class="card kpi"><b>'+kld+' KLD</b><span>Declared water demand</span></div></div>'+
+'<div class="grid two" style="margin-top:14px"><div class="card"><h3>Plot status</h3><div class="stack">'+cnt.map(function(n,k){return'<div class="s'+k+'" style="width:'+n/P.length*100+'%"></div>'}).join('')+'</div><div class="leg">'+ST.map(function(s,k){return'<span><i class="dot s'+k+'"></i>'+s+' ('+cnt[k]+')</span>'}).join('')+'</div></div>'+
+'<div class="card"><h3>Companies by sector</h3>'+bars(sec,4)+'</div><div class="card"><h3>Workforce demand by skill</h3>'+bars(w2,60)+'</div>'+
+'<div class="card"><h3>Available plots by phase</h3>'+bars((function(){var m={};P.forEach(function(p){var k='Phase '+RM[p.ph];m[k]=(m[k]||0)+(p.st===2?1:0)});return m})(),12)+'</div>'+'<div class="card"><h3>Needs attention</h3><ul class="l"><li>'+cnt[3]+' plots have no verified record and are listed for MIDC review.</li><li>'+Object.keys(lk.gaps).length+' raw materials have no local supplier in the sample.</li><li>'+C.filter(function(o){return!o.fv}).length+' company profiles still await field verification.</li></ul></div></div>'},
+map:function(){var H=flt.ph?PH[+flt.ph]:null,gm='https://www.google.com/maps/search/?api=1&query=',
+ok=function(p){return(!flt.st||String(p.st)===flt.st)&&p.area>=flt.min&&(!flt.q||p.key.toLowerCase().indexOf(flt.q)>-1||(p.co&&can('plot',p.co)&&p.co.n.toLowerCase().indexOf(flt.q)>-1))},
+cell=function(p,x,y,w,h,txt){return'<g><rect class="plot s'+p.st+(ok(p)?'':' off')+(sel===p.key?' sel':'')+'" data-id="'+p.key+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" tabindex="0" role="button" aria-label="Phase '+RM[p.ph]+' plot '+p.id+', '+ST[p.st]+', '+fmt(p.area)+' square metres"></rect>'+(txt===1?'<text x="'+(x+7)+'" y="'+(y+19)+'">'+p.id+'</text><text x="'+(x+7)+'" y="'+(y+35)+'">'+fmt(p.area)+' m²</text>':'<text style="font-size:'+Math.max(6,Math.min(9,w/3))+'px" x="'+(x+w/2)+'" y="'+(y+h/2+3)+'" text-anchor="middle">'+p.id+'</text>')+'</g>'},svg;
+if(H){var cw=760/H.cols,ch=Math.min(66,400/H.rows);svg='<svg class="map" viewBox="0 0 800 '+(H.rows*ch+40)+'" role="img" aria-label="Plot layout of Phase '+RM[H.n]+'"><text class="rd" x="400" y="16" text-anchor="middle">Phase '+RM[H.n]+'</text>'+P.filter(function(p){return p.ph===H.n}).map(function(p){return cell(p,20+p.c*cw,28+p.r*ch,cw-6,ch-6,1)}).join('')+'</svg>'}
+else{svg='<svg class="map" viewBox="0 0 800 460" role="img" aria-label="Schematic map of Chakan MIDC phases I to V"><text class="rd" x="400" y="18" text-anchor="middle">Chakan MIDC, schematic, north up</text>'+PH.slice(1).map(function(h){var ps=P.filter(function(p){return p.ph===h.n}),cs=Math.min((h.w-16)/h.cols,(h.h-40)/h.rows),av=ps.filter(function(p){return p.st===2}).length;
+return'<rect class="zone" data-ph="'+h.n+'" x="'+h.x+'" y="'+h.y+'" width="'+h.w+'" height="'+h.h+'" rx="6" tabindex="0" role="button" aria-label="Open Phase '+RM[h.n]+'"></rect><text style="fill:var(--ink);font-size:13px;font-weight:600" x="'+(h.x+10)+'" y="'+(h.y+20)+'">Phase '+RM[h.n]+'</text><text class="rd" x="'+(h.x+h.w-10)+'" y="'+(h.y+20)+'" text-anchor="end">'+ps.length+' plots, '+av+' available</text>'+ps.map(function(p){return cell(p,h.x+8+p.c*cs,h.y+30+p.r*cs,cs-3,cs-3,2)}).join('')}).join('')+'<text class="rd" x="22" y="450">N \u2191</text></svg>'}
+var p=P.filter(function(x){return x.key===sel})[0],d=p?'<h3>Plot '+p.id+', Phase '+RM[p.ph]+'</h3><dl><dt>Phase</dt><dd>'+RM[p.ph]+'</dd><dt>Plot number</dt><dd>'+p.id+'</dd><dt>Status</dt><dd>'+ST[p.st]+'</dd><dt>Area</dt><dd>'+fmt(p.area)+' m²</dd><dt>Land use</dt><dd>Industrial</dd><dt>Occupant</dt><dd>'+(p.co?(can('plot',p.co)?p.co.n:'Restricted'):'None on record')+'</dd></dl><p>'+badge(p)+'</p><p><a class="ab" href="'+gm+encodeURIComponent('Plot '+p.id+', Chakan MIDC Phase '+p.ph+', Pune')+'" target="_blank" rel="noopener">Open location on Google Maps</a></p>'+(p.st===2?'<p style="font-size:13px;color:var(--mut)">To enquire, use the official MIDC application channel. This page does not allot plots.</p>':''):'<p class="empty">Select a plot on the map to see its phase, plot number, record source and verification status.</p>';
+return'<h2>Estate map and plot finder</h2><p class="lead">Choose a phase to see its plots, or search across all five phases.</p><div class="tools"><label>Phase<select id="fp"><option value="">All phases</option>'+[1,2,3,4,5].map(function(n){return'<option value="'+n+'"'+(flt.ph===String(n)?' selected':'')+'>Phase '+RM[n]+'</option>'}).join('')+'</select></label><label>Search plot number or company<input id="fq" value="'+flt.q+'" placeholder="e.g. B-3"></label><label>Status<select id="fs"><option value="">All</option>'+ST.map(function(s,k){return'<option value="'+k+'"'+(flt.st===String(k)?' selected':'')+'>'+s+'</option>'}).join('')+'</select></label><label>Minimum area (m²)<input id="fm" type="number" step="500" min="0" value="'+flt.min+'" style="width:130px"></label></div><div class="layout"><div>'+svg+'<div class="leg" style="margin-top:8px">'+ST.map(function(s,k){return'<span><i class="dot s'+k+'"></i>'+s+'</span>'}).join('')+'</div><p style="font-size:12.5px;color:var(--mut)">'+(H?'Villages: '+H.v+'. ':'')+'<a href="'+gm+encodeURIComponent(H?H.q:'Chakan MIDC, Pune')+'" target="_blank" rel="noopener">Open '+(H?'Phase '+RM[H.n]:'Chakan MIDC')+' on Google Maps</a>. Plot positions here are a schematic layout, not survey boundaries. MIDC GIS data will replace them.</p></div><div class="card" id="pd">'+d+'</div></div>'},
+companies:function(){var q=flt.cq||'',sc=flt.cs||'',secs=[];C.forEach(function(o){if(secs.indexOf(o.sec)<0)secs.push(o.sec)});
+var rows=C.filter(function(o){return(!sc||o.sec===sc)&&(!q||(o.n+o.prod.join()).toLowerCase().indexOf(q)>-1)});
+var o=csel!==null?C[csel]:null,det=o?'<h3>'+o.n+'</h3><dl><dt>Sector</dt><dd>'+o.sec+'</dd>'+(can('plot',o)?'<dt>Plot</dt><dd>'+o.plot+'<br><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(o.n+', Chakan MIDC Phase '+RM[o.ph]+', Pune')+'" target="_blank" rel="noopener">Open on Google Maps</a></dd>':'')+'<dt>Products</dt><dd>'+o.prod.join(', ')+'</dd>'+(can('materials',o)?'<dt>Raw materials</dt><dd>'+o.mat.join(', ')+'</dd>':'')+(can('workforce',o)?'<dt>Workforce</dt><dd>'+Object.keys(o.wf).map(function(k){return k+': '+o.wf[k]}).join('<br>')+'</dd>':'')+(can('utilities',o)?'<dt>Power</dt><dd>'+fmt(o.kva)+' kVA</dd><dt>Water</dt><dd>'+o.kld+' KLD</dd>':'')+'</dl>'+(can('plot',o)&&can('materials',o)&&can('workforce',o)&&can('utilities',o)?'':'<p class="empty">Some details are hidden for your role.</p>')+'<p>'+cbadge(o)+(can('verify',o)?' <button class="sm" data-ver="'+o.k+'">'+(o.fv?'Mark as company-submitted':'Mark as field-verified')+'</button>':'')+'</p>'+coBlock(o):'<p class="empty">Select a company to see its profile and data source.</p>';
+return'<h2>Industrial company database</h2><p class="lead">Profiles come from company self-registration and are marked by verification level.</p><div class="tools"><label>Search name or product<input id="cq" value="'+q+'"></label><label>Sector<select id="cs"><option value="">All</option>'+secs.map(function(s){return'<option'+(sc===s?' selected':'')+'>'+s+'</option>'}).join('')+'</select></label></div><div class="layout l2"><div class="card tw"><table><thead><tr><th>Company</th><th>Sector</th><th>Plot</th><th>Data</th></tr></thead><tbody>'+(rows.length?rows.map(function(o){return'<tr tabindex="0" data-c="'+o.k+'"'+(csel===o.k?' class="sel"':'')+'><td>'+o.n+(U&&U.r==='ind'&&U.c===o.k?' (your company)':'')+'</td><td>'+o.sec+'</td><td>'+(can('plot',o)?o.plot:'Restricted')+'</td><td>'+(o.fv?'Field-verified':'Company-submitted')+'</td></tr>'}).join(''):'<tr><td colspan="4" class="empty">No companies match. Clear the search or choose All sectors.</td></tr>')+'</tbody></table></div><div class="card">'+det+'</div></div>'},
+supply:function(){var x=links();if(U&&U.r==='ind'){var me=C[U.c];x.L=x.L.filter(function(l){return l.from===me||l.to===me});var g2={};Object.keys(x.gaps).forEach(function(k){if(me.mat.indexOf(k)>-1)g2[k]=[me.n]});x.gaps=g2}var gk=Object.keys(x.gaps);
+return'<h2>Raw material and supply-chain intelligence</h2><p class="lead">Links are found by matching what one company makes with what another consumes. These are leads to explore, not confirmed supply contracts.</p><div class="grid two"><div class="card tw"><h3>Local supplier links ('+x.L.length+')</h3><table><thead><tr><th>Supplier</th><th>Buyer</th><th>Item</th></tr></thead><tbody>'+x.L.map(function(l){return'<tr><td>'+l.from.n+'</td><td>'+l.to.n+'</td><td>'+l.m+'</td></tr>'}).join('')+'</tbody></table></div><div class="card"><h3>Gaps: no local supplier ('+gk.length+')</h3><p style="font-size:13px;color:var(--mut);margin-top:0">Likely imported from outside the estate. Candidates for new local units or common sourcing.</p><ul class="l">'+gk.map(function(k){return'<li><b>'+k+'</b> needed by '+x.gaps[k].length+' '+(x.gaps[k].length>1?'companies':'company')+'</li>'}).join('')+'</ul></div></div>'},
+access:function(){var FL={public:'Company name, sector, products',plot:'Plot number and occupant',materials:'Raw materials',workforce:'Workforce and skills',utilities:'Power and water demand',problems:'Problem statements',openings:'Internships and placements',labs:'Lab suggestions',manage:'Enquiries, internships and notifications',verify:'Verify company data'};
+return'<h2>Access control</h2><p class="lead">What each role can open and do. Industry users also get full access to their own company profile.</p><div class="card tw"><table><thead><tr><th>Role</th><th>Screens</th><th>Data and actions</th></tr></thead><tbody>'+Object.keys(ROLES).map(function(k){var r=ROLES[k];return'<tr><td><b>'+r.n+'</b></td><td>'+V.filter(function(v){return r.v.indexOf(v[0])>-1}).map(function(v){return v[1]}).join(', ')+'</td><td>'+r.f.map(function(f){return FL[f]}).join(', ')+'</td></tr>'}).join('')+'</tbody></table></div>'},
+collab:function(){var pv=ROLES[U.r].f.indexOf('problems')>-1||U.r==='ind',
+ids=function(t){var a=[];PR.forEach(function(p,i){if(p[3]===t&&can('problems',C[p[1]]))a.push(i)});return a},nc=ids('Consultancy'),nr=ids('Research'),
+T=[['internships','Internships ('+IN.length+')'],['placements','Placements ('+PL.length+')']];
+if(pv)T.push(['consultancy','Consultancy ('+nc.length+')'],['research','Research projects ('+nr.length+')']);
+T.push(['visits','Industrial visits ('+vrv().length+')']);if(pv)T.push(['training','Training requirements ('+trv().length+')']);if(can('workforce'))T.push(['skills','Skill requirements']);
+T.push(['labs','Labs and faculty']);
+if(!T.some(function(t){return t[0]===ctab}))ctab=T[0][0];
+var L={internships:'Openings from estate companies, with duration, start date and a link to apply.',placements:'Campus placement openings with eligible branches and drive dates.',consultancy:'Technical problems companies want COEP faculty and labs to solve. Each is matched to labs by topic.',research:'Longer problems suited to sponsored projects, joint publications or student theses.',skills:'Skills industry needs most, with the companies asking for them. Use this to plan courses and placement drives.',labs:'COEP labs, facilities and services available to industry.',visits:'Students and faculty request plant visits. Companies approve or decline each request.',training:'Skills training that industry needs. COEP matches each need to a lab and offers a programme.'},
+list=function(a,e){return a.length?'<div class="grid two">'+a.map(function(i){return probCard(PR[i],i)}).join('')+'</div>':'<p class="empty">'+e+'</p>'},
+body=ctab==='internships'?intCard():ctab==='placements'?plcCard():ctab==='consultancy'?list(nc,'No consultancy problems yet. Companies can post one from their profile.'):ctab==='research'?list(nr,'No research problems yet. Companies can post one from their profile.'):ctab==='skills'?'<div class="card">'+skillRows()+'</div>':ctab==='visits'?visitsView():ctab==='training'?trainView():labsCard();
+return'<h2>University\u2013industry collaboration</h2><div class="tabs" role="tablist">'+T.map(function(t){return'<button role="tab" aria-selected="'+(t[0]===ctab)+'" class="'+(t[0]===ctab?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><p class="lead">'+L[ctab]+'</p>'+body}
+};
+function login(){return'<h2>Sign in</h2><p class="lead">Choose your role. Each role sees only the screens, data and actions its access rules allow.</p><div class="grid two">'+Object.keys(ROLES).map(function(k){var r=ROLES[k];return'<div class="card"><h3>'+r.n+'</h3><p style="margin:0 0 10px;font-size:13.5px;color:var(--mut)">'+r.d+'</p>'+(k==='ind'?'<label style="margin-bottom:8px">Your company<select id="co">'+C.map(function(o){return'<option value="'+o.k+'">'+o.n+'</option>'}).join('')+'</select></label>':'')+'<button class="sm" data-role="'+k+'">Sign in as '+r.n+'</button></div>'}).join('')+'</div><p class="empty" style="margin-top:14px">Demo sign-in: no password is checked and the rules run in your browser. A live portal needs verified accounts (OTP or government SSO), the same rules enforced on the server, and an audit log.</p>'}
+function bindLogin(){document.querySelectorAll('[data-role]').forEach(function(e){e.onclick=function(){var k=e.dataset.role,co=$('#co');U={r:k,c:k==='ind'&&co?+co.value:null};csel=k==='ind'?U.c:null;try{sessionStorage.setItem('midcU',JSON.stringify(U))}catch(x){}location.hash=ROLES[k].v[0];view()}})}
+function view(){var h=(location.hash||'#overview').slice(1);
+if(!U){$('#nav').innerHTML='';$('#who').innerHTML='';$('#app').innerHTML=login();bindLogin();return}
+var R=ROLES[U.r];if(!VW[h]||R.v.indexOf(h)<0)h=R.v[0];
+$('#who').innerHTML='Signed in as <b>'+R.n+'</b>'+(U.r==='ind'?', '+C[U.c].n:'')+'<button id="so">Sign out</button>';
+$('#so').onclick=function(){U=null;csel=null;sel=null;try{sessionStorage.removeItem('midcU')}catch(e){}view()};
+$('#nav').innerHTML=V.filter(function(v){return R.v.indexOf(v[0])>-1}).map(function(v){return'<a href="#'+v[0]+'"'+(v[0]===h?' class="on" aria-current="page"':'')+'>'+v[1]+'</a>'}).join('');
+$('#app').innerHTML=VW[h]();bind(h)}
+function rerender(h,id){var y=window.scrollY,a=document.activeElement&&document.activeElement.id;$('#app').innerHTML=VW[h]();bind(h);if(a&&$('#'+a)){var e=$('#'+a);e.focus();if(e.setSelectionRange&&e.type==='text')e.setSelectionRange(e.value.length,e.value.length)}window.scrollTo(0,y)}
+function bind(h){
+if(h==='map'){var pick=function(id){sel=id;rerender('map')};
+document.querySelectorAll('.plot').forEach(function(e){e.onclick=function(){pick(e.dataset.id)};e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(e.dataset.id)}}});
+document.querySelectorAll('.zone').forEach(function(e){var g=function(){flt.ph=e.dataset.ph;rerender('map')};e.onclick=g;e.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g()}}});
+$('#fp').onchange=function(){flt.ph=this.value;rerender('map')};
+$('#fq').oninput=function(){flt.q=this.value.trim().toLowerCase();rerender('map')};
+$('#fs').onchange=function(){flt.st=this.value;rerender('map')};
+$('#fm').onchange=function(){flt.min=+this.value||0;rerender('map')}}
+if(h==='companies'){$('#cq').oninput=function(){flt.cq=this.value.trim().toLowerCase();rerender('companies')};
+$('#cs').onchange=function(){flt.cs=this.value;rerender('companies')};
+document.querySelectorAll('tr[data-c]').forEach(function(e){var f=function(){csel=+e.dataset.c;rerender('companies')};e.onclick=f;e.onkeydown=function(ev){if(ev.key==='Enter'){f()}}});
+document.querySelectorAll('[data-enq]').forEach(function(e){e.onclick=function(){if(can('manage',C[PR[+e.dataset.enq][1]])){ENQ[e.dataset.enq]=1;rerender('companies')}}});
+document.querySelectorAll('[data-ver]').forEach(function(e){e.onclick=function(){if(can('verify')){var o=C[+e.dataset.ver];o.fv=o.fv?0:1;rerender('companies')}}});
+document.querySelectorAll('[data-int]').forEach(function(e){e.onclick=function(){if(can('manage',C[IN[+e.dataset.int][0]])){INT[e.dataset.int]=!INT[e.dataset.int];rerender('companies')}}})}
+if(h==='collab'){document.querySelectorAll('[data-go]').forEach(function(e){e.onclick=function(){csel=+e.dataset.go}});document.querySelectorAll('[data-tab]').forEach(function(e){e.onclick=function(){ctab=e.dataset.tab;rerender('collab')}});
+if($('#vs'))$('#vs').onclick=function(){var g=$('#vg').value.trim(),n=+$('#vn').value,d=$('#vd').value,w=$('#vw').value.trim();if(!g||!n||!d||!w){$('#vm').textContent='Enter the group, student count, preferred date and purpose.';return}VR.unshift({co:+$('#vc').value,grp:g,n:n,date:d,why:w,st:'Pending',by:ROLES[U.r].n});rerender('collab')};
+document.querySelectorAll('[data-vs]').forEach(function(e){e.onclick=function(){var a=e.dataset.vs.split(':'),v=VR[+a[0]];if(U.r==='midc'||(U.r==='ind'&&U.c===v.co)){v.st=a[1];rerender('collab')}}});
+if($('#ts'))$('#ts').onclick=function(){var t=$('#tt').value.trim(),n=+$('#tn').value,m=$('#tp').value;if(!t||!n||!m){$('#tmsg').textContent='Enter the training needed, number of trainees and preferred month.';return}if(U.r==='ind'){TR.unshift({co:U.c,topic:t,n:n,mode:$('#tm').value,month:m,tag:$('#tg').value,st:'Open'});rerender('collab')}};
+document.querySelectorAll('[data-tr]').forEach(function(e){e.onclick=function(){if(U.r==='coep'||U.r==='midc'){var t=TR[+e.dataset.tr],l=labMatch([t.tag])[0];t.st='Offered by '+(l?l.f[0]:'COEP');rerender('collab')}}})}}
+window.addEventListener('hashchange',view);view();
+})();
+</script>
+</body>
+</html>
